@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Цахим залилангаас сэргийлье</title>
+<meta name="claude:search" content="Монгол хэл дээрх, хөгжлийн бэрхшээлтэй иргэдэд зориулсан хүртээмжтэй нэг хуудастай сайт. Цахим залилангаас хэрхэн сэргийлэх 3 алхам, шалгах жагсаалт, 3 асуулттай тест агуулна. Өндөр контраст горим, үсэг томруулах, дуугаар унших товчтой. Онлайн луйвраас сэргийлэх сургалтын хуудас.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --ink:#10233a; --paper:#f5f7fa; --card:#ffffff; --line:#c5cfdb; --muted:#3c4d62;
+  --signal:#ffc83d; --signal-ink:#10233a; --ok:#0b6b47; --ok-bg:#dff3ea; --bad:#a61b1b; --bad-bg:#fbe3e1;
+  --focus:#0050d1; --link:#0a4fb3;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#e8eef6;--paper:#0f1a28;--card:#16263a;--line:#3a4d66;--muted:#b9c6d6;--ok:#7fe0b2;--ok-bg:#12382a;--bad:#ffb0a8;--bad-bg:#431a18;--focus:#7db2ff;--link:#8fc0ff}
+}
+html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,Arial,sans-serif;font-size:1.125rem;line-height:1.65}
+a{color:var(--link)}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--signal);color:var(--signal-ink);padding:.9rem 1.2rem;font-weight:700;border-radius:.5rem;z-index:100}
+.skip:focus{top:1rem}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+button{font:inherit;cursor:pointer}
+.btn{min-height:3rem;min-width:3rem;padding:.6rem 1.1rem;border:3px solid var(--ink);background:var(--card);color:var(--ink);border-radius:.6rem;font-weight:700}
+.btn:hover{background:var(--signal);color:var(--signal-ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn.speak{font-size:1rem;margin-top:.8rem;display:inline-flex;gap:.5rem;align-items:center}
+
+/* Хүртээмжийн самбар */
+.a11y{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px)}
+.a11y .wrap{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;padding-top:.7rem;padding-bottom:.7rem}
+.a11y .label{font-weight:700;margin-right:.4rem}
+.a11y .btn{border-color:var(--paper);background:transparent;color:var(--paper)}
+.a11y .btn:hover{background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
+.a11y .btn[aria-pressed="true"]{background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
+.a11y :focus-visible{outline-color:var(--signal)}
+.group{display:flex;gap:.5rem;flex-wrap:wrap}
+.site-title{margin:0;padding:1.6rem 0 0;font-size:1rem;font-weight:700;color:var(--muted)}
+
+/* Hero */
+.hero{padding:1.5rem 0 3rem}
+.hero h2{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.1;margin:.2rem 0 1rem;max-width:16ch}
+.hero p.lead{max-width:44rem;font-size:1.25rem}
+.urlbox{margin:2rem 0 .5rem;border:3px solid var(--ink);border-radius:.8rem;background:var(--card);overflow:hidden;max-width:44rem}
+.urlrow{display:grid;grid-template-columns:8.5rem 1fr;gap:.8rem;align-items:center;padding:.9rem 1rem;border-top:2px solid var(--line)}
+.urlrow:first-child{border-top:0}
+.tag{font-weight:800;padding:.2rem .6rem;border-radius:.4rem;text-align:center;font-size:.95rem}
+.tag.bad{background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad)}
+.tag.ok{background:var(--ok-bg);color:var(--ok);border:2px solid var(--ok)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:1rem;overflow-wrap:anywhere}
+mark.diff{background:var(--signal);color:var(--signal-ink);padding:0 .15rem;border-radius:.2rem;font-weight:800}
+.caption{max-width:44rem;color:var(--muted);font-size:1rem}
+
+/* Хэсгүүд */
+section{padding:2.5rem 0;border-top:4px solid var(--ink)}
+section>.wrap>h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:0 0 1.2rem;line-height:1.2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.4rem;padding:0;margin:0;list-style:none}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:.8rem;padding:1.4rem;display:flex;flex-direction:column;align-items:flex-start}
+.card .step{background:var(--signal);color:var(--signal-ink);font-weight:800;padding:.2rem .7rem;border-radius:.4rem;margin:0 0 .6rem}
+.card h3{margin:0 0 .6rem;font-size:1.4rem;line-height:1.25}
+.card p{margin:0}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.8rem;max-width:44rem}
+.checks label{display:flex;gap:1rem;align-items:center;min-height:3.5rem;padding:.7rem 1rem;border:3px solid var(--ink);background:var(--card);border-radius:.6rem;cursor:pointer;font-weight:600}
+.checks input{width:1.7rem;height:1.7rem;accent-color:var(--ok);flex:none}
+.checks input:checked+span{text-decoration:underline;text-decoration-thickness:3px}
+#progress{font-weight:700;margin-top:1rem}
+
+/* Тест */
+.q{background:var(--card);border:3px solid var(--ink);border-radius:.8rem;padding:1.3rem;margin:0 0 1.4rem;max-width:46rem}
+.q legend{font-weight:800;font-size:1.2rem;padding:0 .4rem}
+.opts{display:grid;gap:.7rem;margin-top:.8rem}
+.opt{width:100%;text-align:left;min-height:3.5rem;padding:.8rem 1rem;border:3px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:.6rem;font-weight:600}
+.opt:hover:not(:disabled){background:var(--signal);color:var(--signal-ink)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:.8rem;font-weight:700;min-height:1.6rem}
+.fb.right{color:var(--ok)}.fb.wrong{color:var(--bad)}
+#result{font-size:1.3rem;font-weight:800;margin:.5rem 0 1rem}
+
+footer{background:var(--ink);color:var(--paper);padding:2.2rem 0;margin-top:1rem}
+footer a{color:var(--signal)}
+footer p{max-width:46rem;margin:.4rem 0}
+
+/* Өндөр контраст */
+html.hc{--ink:#fff;--paper:#000;--card:#000;--line:#fff;--muted:#fff;--signal:#ff0;--signal-ink:#000;--ok:#00ff6a;--ok-bg:#000;--bad:#ff6b6b;--bad-bg:#000;--focus:#ff0;--link:#0ff}
+html.hc .a11y{background:#000;border-bottom:3px solid #fff}
+html.hc .a11y .btn{border-color:#fff;color:#fff}
+html.hc .btn[aria-pressed="true"],html.hc .a11y .btn[aria-pressed="true"]{background:#ff0;color:#000;border-color:#ff0}
+html.hc .opt{background:#000;color:#fff}
+html.hc .opt.right{border-width:5px}html.hc .opt.wrong{border-width:5px;border-style:dashed}
+html.hc footer{background:#000;border-top:3px solid #fff}
+html.hc .card .step,html.hc mark.diff{background:#ff0;color:#000}
+@media (max-width:34rem){.urlrow{grid-template-columns:1fr;gap:.4rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Үндсэн агуулга руу алгасах</a>
+
+<header>
+  <div class="a11y" role="region" aria-label="Хүртээмжийн удирдлага">
+    <div class="wrap">
+      <span class="label" id="a11y-label">Хүртээмж:</span>
+      <button class="btn" id="hc" type="button" aria-pressed="false" aria-label="Хар цагаан өндөр контраст горим">Хар/Цагаан горим</button>
+      <div class="group" role="group" aria-labelledby="a11y-label">
+        <button class="btn" id="fup" type="button" aria-label="Үсэг томруулах">A+</button>
+        <button class="btn" id="fdn" type="button" aria-label="Үсэг багасгах">A-</button>
+        <button class="btn" id="frs" type="button" aria-label="Үсгийн анхны хэмжээ">Анхны хэмжээ</button>
+      </div>
+      <span id="a11y-status" class="sr" role="status" aria-live="polite" style="position:absolute;left:-9999px"></span>
+    </div>
+  </div>
+  <div class="wrap"><p class="site-title">Цахим залилангаас сэргийлье</p></div>
+</header>
+
+<nav class="wrap" aria-label="Хуудасны цэс" style="padding-top:.6rem">
+  <div class="group">
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#steps">3 алхам</a>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#checklist">Шалгах жагсаалт</a>
+    <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#quiz">Өөрийгөө шалгах</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero" style="border-top:0" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 style="position:absolute;left:-9999px">Цахим залилангаас сэргийлье</h1>
+      <h2 id="hero-h">Сэжиглэ, шалга, бүү яар!</h2>
+      <div id="hero-txt">
+        <p class="lead">Ганцхан буруу даралтаар таны фэйсбүүк, хувийн мэдээлэл болон банкны нууц үг алдагдах эрсдэлтэй. Цахим орчинд өөрийгөө болон ойр дотны хүмүүсээ хамгаалах энгийн дүрмүүдтэй танилцаарай.</p>
+      </div>
+      <button class="btn speak" type="button" data-speak="hero-h,hero-txt" aria-label="Эхлэл хэсгийг дуугаар унших">🔊 Дуугаар унших</button>
+
+      <div class="urlbox" role="group" aria-label="Жинхэнэ ба хуурамч хаягийн жишээ">
+        <div class="urlrow"><span class="tag bad">✘ Хуурамч</span><code>https://example-ba<mark class="diff">nk-bonus</mark>.mn<mark class="diff">-win.xyz</mark>/login</code></div>
+        <div class="urlrow"><span class="tag ok">✔ Жинхэнэ</span><code>https://example-bank.mn</code></div>
+      </div>
+      <p class="caption">Жишээ хаяг. Тодруулсан хэсэг нь илүү нэмэгдсэн, сэжигтэй хэсэг юм.</p>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <h2 id="steps-h">Гол 3 алхам</h2>
+      <ul class="cards">
+        <li class="card" id="c1">
+          <p class="step">Алхам 1</p>
+          <h3>Линкийн хаягийг сайн шалга</h3>
+          <p>Хуурамч хаяг нь илүү үсэгтэй, хачин төгсгөлтэй, ойлгомжгүй байдаг. Албан ёсны хаяг нь энгийн бөгөөд ойлгомжтой байдаг.</p>
+          <button class="btn speak" type="button" data-speak="c1" aria-label="Алхам 1-ийг дуугаар унших">🔊 Унших</button>
+        </li>
+        <li class="card" id="c2">
+          <p class="step">Алхам 2</p>
+          <h3>Яаруулсан үгэнд бүү итгэ</h3>
+          <p>Албан ёсны байгууллага хэзээ ч чатаар яаруулж нууц үг эсвэл нэг удаагийн код (OTP) асуудаггүй. "Яг одоо дар", "Данс хаагдах гэж байна" гэсэн мессежээс болгоомжил.</p>
+          <button class="btn speak" type="button" data-speak="c2" aria-label="Алхам 2-ыг дуугаар унших">🔊 Унших</button>
+        </li>
+        <li class="card" id="c3">
+          <p class="step">Алхам 3</p>
+          <h3>Эргэлзвэл устгаад лавла</h3>
+          <p>Гэнэтийн бэлэг, хямдрал, сугалаа, хонжвор гэсэн линк дээр бүү дар. Сэжигтэй санагдвал тухайн хүн рүүгээ утсаар залгаж баталгаажуул.</p>
+          <button class="btn speak" type="button" data-speak="c3" aria-label="Алхам 3-ыг дуугаар унших">🔊 Унших</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checklist" aria-labelledby="chk-h">
+    <div class="wrap">
+      <h2 id="chk-h">Анхаарах зүйлсийн жагсаалт</h2>
+      <ul class="checks" id="checks">
+        <li><label><input type="checkbox"><span>Танихгүй линк нээхгүй байх</span></label></li>
+        <li><label><input type="checkbox"><span>OTP код болон банкны нууц үгээ бусдад өгөхгүй байх</span></label></li>
+        <li><label><input type="checkbox"><span>Албан ёсны эх сурвалжаас мэдээлэл авах</span></label></li>
+        <li><label><input type="checkbox"><span>Сэжигтэй дуудлага, мессежид болгоомжтой хандах</span></label></li>
+      </ul>
+      <p id="progress" role="status" aria-live="polite">Баталгаажуулсан: 0 / 4</p>
+      <button class="btn speak" type="button" data-speak="chk-h,checks" aria-label="Жагсаалтыг дуугаар унших">🔊 Жагсаалтыг унших</button>
+    </div>
+  </section>
+
+  <section id="quiz" aria-labelledby="quiz-h">
+    <div class="wrap">
+      <h2 id="quiz-h">Өөрийгөө шалгах бяцхан тест</h2>
+      <div id="quiz-box"></div>
+      <p id="result" role="status" aria-live="polite"></p>
+      <button class="btn" id="retry" type="button" hidden>Тестийг дахин эхлүүлэх</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Цахим орчинд сонор сэрэмжтэй байцгаая. Эх сурвалж: Мэдээлэл технологийн багш Г.Отгончулууны зөвлөмж ба Чингэлтэй дүүргийн ГХУСАЗСЗ.</p>
+    <p><a href="http://www.youtube.com/watch?v=gVdHax3zUXs" target="_blank" rel="noopener noreferrer" aria-label="Эх видеог YouTube дээр үзэх, шинэ цонхонд нээгдэнэ">Эх видеог үзэх (YouTube)</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, status=document.getElementById('a11y-status');
+  function say(t){status.textContent='';setTimeout(function(){status.textContent=t},50)}
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  /* Өндөр контраст */
+  var hc=document.getElementById('hc');
+  function setHC(on,announce){root.classList.toggle('hc',on);hc.setAttribute('aria-pressed',on?'true':'false');set('hc',on?'1':'0');if(announce)say(on?'Өндөр контраст горим асав':'Өндөр контраст горим унтарлаа')}
+  setHC(get('hc')==='1',false);
+  hc.addEventListener('click',function(){setHC(!root.classList.contains('hc'),true)});
+
+  /* Үсгийн хэмжээ */
+  var size=parseInt(get('fs')||'100',10); if(isNaN(size))size=100;
+  function setSize(s,announce){size=Math.max(80,Math.min(180,s));root.style.fontSize=size+'%';set('fs',String(size));if(announce)say('Үсгийн хэмжээ '+size+' хувь')}
+  setSize(size,false);
+  document.getElementById('fup').addEventListener('click',function(){setSize(size+10,true)});
+  document.getElementById('fdn').addEventListener('click',function(){setSize(size-10,true)});
+  document.getElementById('frs').addEventListener('click',function(){setSize(100,true)});
+
+  /* Дуугаар унших */
+  var synth=window.speechSynthesis, activeBtn=null;
+  function stop(){if(synth)synth.cancel();if(activeBtn){activeBtn.setAttribute('aria-pressed','false');activeBtn.firstChild.nodeValue='🔊 '+activeBtn.dataset.lbl;activeBtn=null}}
+  document.querySelectorAll('.speak').forEach(function(b){
+    b.dataset.lbl=b.textContent.replace('🔊','').trim();
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      if(!synth||!window.SpeechSynthesisUtterance){say('Таны хөтөч дуугаар унших боломжгүй байна');return}
+      if(activeBtn===b){stop();return}
+      stop();
+      var txt=b.dataset.speak.split(',').map(function(id){return document.getElementById(id).innerText}).join('. ');
+      var u=new SpeechSynthesisUtterance(txt);u.lang='mn-MN';u.rate=.9;
+      var v=synth.getVoices().filter(function(x){return /^mn/i.test(x.lang)})[0];if(v)u.voice=v;
+      u.onend=u.onerror=function(){if(activeBtn===b)stop()};
+      activeBtn=b;b.setAttribute('aria-pressed','true');b.firstChild.nodeValue='⏹ Зогсоох';
+      synth.speak(u);
+      if(!v)say('Монгол дуу таны төхөөрөмж дээр олдсонгүй. Дуу өөр хэлээр сонсогдож магадгүй');
+    });
+  });
+
+  /* Жагсаалт */
+  var boxes=document.querySelectorAll('#checks input'),prog=document.getElementById('progress');
+  boxes.forEach(function(c){c.addEventListener('change',function(){
+    var n=document.querySelectorAll('#checks input:checked').length;
+    prog.textContent='Баталгаажуулсан: '+n+' / '+boxes.length+(n===boxes.length?'. Баяр хүргэе!':'');
+  })});
+
+  /* Тест */
+  var Q=[
+    {q:'Банкны нэрээр ирсэн чатад "Данс хаагдах гэж байна, нэг удаагийн кодоо яаралтай илгээ" гэжээ. Яах вэ?',
+     o:['Кодоо илгээнэ','Мессежийг тоохгүй, банкны албан ёсны утсаар лавлана','Линк дээр дарж нэвтэрнэ'],a:1,
+     e:'Албан ёсны байгууллага чатаар OTP код асуудаггүй.'},
+    {q:'Аль хаяг хуурамч байх магадлалтай вэ?',
+     o:['https://example-bank.mn','https://example-bank-bonus-win.xyz','Хоёулаа найдвартай'],a:1,
+     e:'Илүү үг, хачин төгсгөл нь хуурамч хаягийн шинж.'},
+    {q:'Танилаасаа "Яаралтай мөнгө шилжүүлээч" гэсэн мессеж ирлээ. Яах вэ?',
+     o:['Шууд шилжүүлнэ','Тухайн хүн рүү утсаар залгаж баталгаажуулна','Банкны нууц үгээ илгээнэ'],a:1,
+     e:'Хакерууд танилын хаягийг эзэмшиж мөнгө гуйдаг. Утсаар баталгаажуул.'}
+  ];
+  var box=document.getElementById('quiz-box'),res=document.getElementById('result'),retry=document.getElementById('retry');
+  var score,done;
+  function build(){
+    score=0;done=0;res.textContent='';retry.hidden=true;box.innerHTML='';
+    Q.forEach(function(item,i){
+      var f=document.createElement('fieldset');f.className='q';
+      var l=document.createElement('legend');l.textContent='Асуулт '+(i+1)+'/'+Q.length+': '+item.q;f.appendChild(l);
+      var w=document.createElement('div');w.className='opts';
+      var fb=document.createElement('div');fb.className='fb';fb.setAttribute('role','status');fb.setAttribute('aria-live','polite');
+      item.o.forEach(function(t,j){
+        var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+        b.addEventListener('click',function(){
+          var all=w.querySelectorAll('button');
+          all.forEach(function(x){x.disabled=true});
+          if(j===item.a){b.classList.add('right');b.textContent='✔ Зөв: '+t;fb.className='fb right';fb.textContent='✔ Зөв хариулт! '+item.e;score++}
+          else{b.classList.add('wrong');b.textContent='✘ Буруу: '+t;var r=all[item.a];r.classList.add('right');r.textContent='✔ Зөв хариулт: '+item.o[item.a];fb.className='fb wrong';fb.textContent='✘ Буруу хариулт. '+item.e}
+          done++;
+          if(done===Q.length){res.textContent='Таны дүн: '+Q.length+' асуултаас '+score+' зөв.';retry.hidden=false}
+        });
+        w.appendChild(b);
+      });
+      f.appendChild(w);f.appendChild(fb);box.appendChild(f);
+    });
+  }
+  retry.addEventListener('click',function(){build();box.querySelector('button').focus()});
+  build();
+})();
+</script>
+</body>
+</html>
